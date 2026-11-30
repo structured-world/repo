@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/structured-world/gitlab-mcp.git",
         "path": "./plugins/gitlab-mcp",
-        "sha": "25fd51b9d770b60fd9968aa7cd1ba7eee0c511b1"
+        "sha": "bec493c4e114f8b4ba3388bb856443541e93a876"
       },
       "policy": {
         "installation": "AVAILABLE",
