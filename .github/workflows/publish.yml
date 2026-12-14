@@ -601,19 +601,6 @@ jobs:
               ! -name 'deb-*' ! -name 'rpm-fc*' ! -name 'srpm' ! -name 'repo-meta-*' -print >&2
             exit 1
           fi
-          # gh run download succeeds when any requested pattern matches;
-          # require the source packages independently of the binary artifacts.
-          if ! compgen -G 'packages/srpm/tetherloom-server-*.src.rpm' > /dev/null; then
-            echo "Error: no Tetherloom source RPMs found for run $RUN_ID" >&2
-            exit 1
-          fi
-          # Verify at least one tetherloom .deb or .rpm was downloaded.
-          if ! find packages -type f ! -path 'packages/srpm/*' \
-              \( -name 'tetherloom*.deb' -o -name 'tetherloom*.rpm' \) \
-              ! -name '*.src.rpm' ! -name '*.nosrc.rpm' | grep -q .; then
-            echo "Error: no tetherloom RPM/DEB artifacts found in packages/ for run $RUN_ID" >&2
-            exit 1
-          fi
           # A lab version is never published, whatever run it came from. Only
           # package names carry a version; metadata files are not checked.
           if find packages -type f \( -name '*lab*.deb' -o -name '*lab*.rpm' \) | grep -q .; then
@@ -629,6 +616,30 @@ jobs:
               ! \( -name '*.rpm' -o -name '*.deb' \) -print >&2
             exit 1
           fi
+          # A successful download can contain only part of the release matrix.
+          # Require every package from Tetherloom's packages.yml for this tag.
+          version="${run_branch#v}"
+          require_tetherloom_file() {
+            if [[ ! -f "packages/$1" || ! -s "packages/$1" ]]; then
+              echo "Error: missing or empty Tetherloom release file $1 in run $RUN_ID" >&2
+              exit 1
+            fi
+          }
+          require_tetherloom_file "srpm/tetherloom-server-$version-1.src.rpm"
+          require_tetherloom_file repo-meta-tetherloom/manifest.json
+          for arch in amd64 arm64; do
+            require_tetherloom_file "deb-$arch/tetherloom-server_${version}_${arch}.deb"
+            require_tetherloom_file "deb-$arch/tetherloom-server-dbgsym_${version}_${arch}.deb"
+          done
+          for fedora in 43 44 45; do
+            release="$version-1.fc$fedora"
+            for arch in x86_64 aarch64; do
+              artifact="rpm-fc$fedora-$arch"
+              require_tetherloom_file "$artifact/tetherloom-server-$release.$arch.rpm"
+              require_tetherloom_file "$artifact/tetherloom-server-debuginfo-$release.$arch.rpm"
+            done
+            require_tetherloom_file "rpm-fc$fedora-x86_64/tetherloom-server-selinux-$release.noarch.rpm"
+          done
           ls -la packages
 
       - name: Prepare package metadata

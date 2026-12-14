@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Run the actual download step against independently missing artifact roles.
-
-GitHub's downloader accepts partial pattern matches. Source packages must
-neither disappear nor stand in for missing installable packages.
-"""
+"""Run the actual download step against complete and partial releases."""
 import os
 from pathlib import Path
 import subprocess
@@ -19,6 +15,18 @@ workflow = yaml.safe_load((ROOT / '.github/workflows/publish.yml').read_text())
 steps = [step for job in workflow['jobs'].values() for step in job['steps']]
 script = next(step['run'] for step in steps if step.get('name') == 'Download tetherloom artifacts')
 script = script.replace('${{ steps.tetherloom-runid.outputs.run_id }}', '12345')
+
+RELEASE_FILES = (
+    'srpm/tetherloom-server-0.1.1-1.src.rpm',
+    'repo-meta-tetherloom/manifest.json',
+    *(f'deb-{arch}/tetherloom-server{suffix}_0.1.1_{arch}.deb'
+      for arch in ('amd64', 'arm64') for suffix in ('', '-dbgsym')),
+    *(f'rpm-fc{fedora}-{arch}/tetherloom-server{suffix}-0.1.1-1.fc{fedora}.{arch}.rpm'
+      for fedora in (43, 44, 45) for arch in ('x86_64', 'aarch64')
+      for suffix in ('', '-debuginfo')),
+    *(f'rpm-fc{fedora}-x86_64/tetherloom-server-selinux-0.1.1-1.fc{fedora}.noarch.rpm'
+      for fedora in (43, 44, 45)),
+)
 
 # Reproduce the observed CLI contract, including success when only one of
 # several requested patterns matches. No GitHub credentials or network.
@@ -76,17 +84,25 @@ class ArtifactRoles(unittest.TestCase):
         status, output = self.run_step(['deb-arm64/tetherloom-server_0.1.1_arm64.deb'])
         self.assertNotEqual(status, 0, output)
 
-    def test_debian_and_source_packages_are_admitted(self):
-        # Keep the existing acceptance of a Debian binary with source packages.
-        status, output = self.run_step(['deb-arm64/tetherloom-server_0.1.1_arm64.deb',
-                                       'srpm/tetherloom-server-0.1.1-1.fc44.src.rpm'])
+    def test_complete_release_is_admitted(self):
+        # A complete matrix for the requested tag can proceed to signing.
+        status, output = self.run_step(RELEASE_FILES)
         self.assertEqual(status, 0, output)
 
-    def test_binary_and_source_rpms_are_admitted(self):
-        # Excluding source RPMs must keep installable RPMs acceptable.
-        status, output = self.run_step(['rpm-fc44/tetherloom-server-0.1.1-1.fc44.x86_64.rpm',
-                                       'srpm/tetherloom-server-0.1.1-1.fc44.src.rpm'])
-        self.assertEqual(status, 0, output)
+    def test_missing_release_file_is_refused(self):
+        # Successful partial downloads must not advance any incomplete release.
+        for missing in RELEASE_FILES:
+            with self.subTest(missing=missing):
+                status, output = self.run_step([file for file in RELEASE_FILES if file != missing])
+                self.assertNotEqual(status, 0, output)
+                self.assertIn(missing, output)
+
+    def test_package_from_a_different_release_cannot_fill_a_slot(self):
+        # A source package from another version cannot qualify this release.
+        files = [RELEASE_FILES[0].replace('0.1.1', '0.1.0'), *RELEASE_FILES[1:]]
+        status, output = self.run_step(files)
+        self.assertNotEqual(status, 0, output)
+        self.assertIn(RELEASE_FILES[0], output)
 
     def test_source_rpm_in_a_binary_artifact_is_not_installable(self):
         # A misplaced canonical source RPM is still not a binary package.
