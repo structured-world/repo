@@ -43,8 +43,13 @@ jobs:
       - name: Publish two throwaway debs into an empty tree
         run: bash scripts/test-update-repos.sh
 
-      - name: Require independent source and binary Tetherloom artifacts
-        run: python3 scripts/test-tetherloom-artifacts.py
+      - name: Require a complete Tetherloom release
+        run: |
+          scratch=$(mktemp -d "$RUNNER_TEMP/tetherloom-artifacts.XXXXXX")
+          trap 'rm -rf -- "${scratch:?}"' EXIT
+          rustc --edition=2024 -D warnings scripts/test-tetherloom-artifacts/fake-gh.rs -o "$scratch/gh"
+          rustc --edition=2024 -D warnings --test scripts/test-tetherloom-artifacts.rs -o "$scratch/tests"
+          TETHERLOOM_TEST_BIN="$scratch" "$scratch/tests"
 
       - name: Verify publication artifact lifecycle
         run: python3 scripts/test-tetherloom-publication.py
