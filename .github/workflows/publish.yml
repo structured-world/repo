@@ -625,6 +625,7 @@ jobs:
               exit 1
             fi
           }
+          # The release builds one distro-neutral source RPM for all Fedora targets.
           require_tetherloom_file "srpm/tetherloom-server-$version-1.src.rpm"
           require_tetherloom_file repo-meta-tetherloom/manifest.json
           for arch in amd64 arm64; do

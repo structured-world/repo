@@ -10,9 +10,9 @@ fn main() -> io::Result<ExitCode> {
     let args: Vec<_> = env::args().skip(1).collect();
     match args.as_slice() {
         [command, action, ..] if command == "run" && action == "view" => {
+            let tag = env::var("RELEASE_TAG").map_err(io::Error::other)?;
             println!(
-                "{}",
-                r#"{"status":"completed","conclusion":"success","headBranch":"v0.1.1","event":"release","workflowName":"Release"}"#
+                r#"{{"status":"completed","conclusion":"success","headBranch":{tag:?},"event":"release","workflowName":"Release"}}"#
             );
             Ok(ExitCode::SUCCESS)
         }
