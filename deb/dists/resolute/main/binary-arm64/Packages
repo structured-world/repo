@@ -1,25 +1,5 @@
 Package: coordinode
 Architecture: arm64
-Version: 0.6.0
-Priority: optional
-Section: database
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 25374
-Depends: systemd, adduser
-Filename: pool/main/c/coordinode/coordinode_0.6.0_arm64.deb
-Size: 7567308
-MD5sum: a06bf6417f3359f72d99e50abd17155b
-SHA1: 65a4e4abe49f7600c55ef7129a421a7f56512c8b
-SHA256: ab6a62ce3ccebafb80511feab3a7c09cf7c970907d9051982a92d084aa66075b
-SHA512: 9c738f079e87ed6bd589fbaf9307feb0348d425efe29e914dd8441e5366ab519ba8eedb6228d5c15d7a3ac49615aa80c5f81dde761b83e1578e69c3b6005abf0
-Homepage: https://github.com/structured-world/coordinode
-Description: Unified database for AI-native applications
- CoordiNode is a unified database combining graph, vector, full-text,
- document and time-series modalities in one engine. Queries use OpenCypher;
- writes commit atomically across modalities.
-
-Package: coordinode
-Architecture: arm64
 Version: 0.7.0
 Priority: optional
 Section: database
@@ -117,213 +97,6 @@ Description: Unified database for AI-native applications
  CoordiNode is a unified database combining graph, vector, full-text,
  document and time-series modalities in one engine. Queries use OpenCypher;
  writes commit atomically across modalities.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 3.0.2
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 10865
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_3.0.2_arm64.deb
-Size: 3298008
-MD5sum: 2d022c08b41f27d00ac70c9e415c2f87
-SHA1: b2eb9d4e0777012fdaea7c0d4a31cae86c6b6fb0
-SHA256: 0214884112100356e7b5b50288babf7f502cd0816a5e9e40e6ad0a44092d68d1
-SHA512: e443fb8cc94e9767bf5d0e1df2858ea929e207c10e56d8146cfbab108536753463cf7a7e93ce45efdeb8dc21aae381abb08cd48570c9b3fa1bd17ea8fbe917ba
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 4.1.0
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 10998
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_4.1.0_arm64.deb
-Size: 3368100
-MD5sum: 42e6df312fbbf80f4ec16aa764482bfc
-SHA1: c8436cbeb47b8b4db0586f63a653ebb896d4e81c
-SHA256: 50810666a4b2c04fe9c11b4b1ad51eaaffeda8886b29561655c54323fbce8337
-SHA512: bbdb36388bbc6d3e1f1d85fa20184d187a5b7cca5815a5d0ee5df1415d3110fcad4c13118a842b4f778881a5d613d1f173e1295da15f5c142285d48b2d866f67
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 4.2.0
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 11128
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_4.2.0_arm64.deb
-Size: 3413380
-MD5sum: cd075da0df6d835443b7be305026e51d
-SHA1: c1e1fac3056999e8d4e4b91f1b9730a6decec7e1
-SHA256: 73522b091aaead0f338adad5f1b9e09b489289efce08ea25d764da223c603c2d
-SHA512: 2b83950a2d90f70d966274ddf6c5912478b2a37a6b76b49e3b175b9a0a76445500afa247bba5c721f2ce5eaa003c948813015d33c7d6be8c57f54b229453acc0
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 4.3.0
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 11066
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_4.3.0_arm64.deb
-Size: 3189632
-MD5sum: 9a77e12f6e4f64be5133937b31968a9e
-SHA1: 340b19e633eb4236c016f1168a04c7c2e497ba06
-SHA256: 6d2a88f682194a0542db67ec660215b511a6c3ed1298721911d2c7a3e6576678
-SHA512: 702a501fb055a204ac4f9a8a1af3b3f7161adb3e963ef151db027cddc0973ef75bb2178687cf9fd0155b672f374c94497bea42f18406102f8d6f444f16cb683d
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 5.0.0
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 11323
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_5.0.0_arm64.deb
-Size: 3252860
-MD5sum: e70d00cdb09fcc74da93ecb7accd6923
-SHA1: 897f66665119cb08800b06274eb35dc77c492f83
-SHA256: eef57951df83f0a977d967f6530923484b576d63b10c375f9675a2e2cc059230
-SHA512: 44f5dd295ed6e707dbae4e3492f7ac955cab3eddd33d56d38341ecd133497e5f8a3b614970047115ed4031a17fe582269ffe3fc65b7eacf246b1534bd56784aa
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 6.0.0
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 12479
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_6.0.0_arm64.deb
-Size: 3534196
-MD5sum: fd124206f04c32d58fefd819cd5ffc7c
-SHA1: 5c6b5eb7e6b3d6f3a8dc0b778951d9b6b25554a8
-SHA256: 8598f3d90ae981226ff3f3677af69be556906257b063b69bac2e8a68ba5b631b
-SHA512: 2f4dcaccdfe22fb7d202eb7d155553d93816f7a2bf1da7803196e05ba138ed8167e3b92e52d107d5531ad27d40568155a5f6022909f4e307bd079c97dd8fb56a
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 8.1.0
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 12677
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_8.1.0_arm64.deb
-Size: 3586536
-MD5sum: 98cb51a521613d8865cd5a0c8dd9819d
-SHA1: 642ccc09dde53f40de4f48195a063db4c8852730
-SHA256: ae9cdd1727f1e43778f95f65cc0dabedf8a1fcdcc0423763a9eaddd1ae27f3b1
-SHA512: 922cdc389ae07f26bd2cbf1364e93d7d0c96cbe885088d63311e691e0bac743e2db1fd1e7997460dc524ba3b9310dfca249fc9996f08a4a4817c3888f859c973
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 8.1.1
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 12742
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_8.1.1_arm64.deb
-Size: 3603388
-MD5sum: 54fd500c297866416fe556bec45e9556
-SHA1: 9711f35fccc6b92a380d8c05999f989d449c50cc
-SHA256: 5f26f12c984dfbfd1162b7b18dcdac028854d8a5e0ed284998d67c891f57d7d5
-SHA512: eb93518d044da1a6b012d7dfa0e030a551ab232c1b897f679ca2fd121ceee53026ee189a96972b0f4995ecb39e631f81c53a932c6e2fb5a4da4ebd68547d9349
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: arm64
-Version: 8.1.2
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 14598
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_8.1.2_arm64.deb
-Size: 3920072
-MD5sum: 8e0fa535a6f139d3606899bb4eccb8c6
-SHA1: 9c744d1e73342123408f1433dad32a18011ec5b0
-SHA256: cf6cfdaf546e4f6587960272570943d7c14c8c9047efb0be43b1c5ae9242e76c
-SHA512: 08399d3682c4a061f1f64b6768cdca8434311d3cbacac3f1e86a8eece6c6b33068824ac6eb1d92144941603125aacf85aa3b23bfb6f03e8791fc75135dfb45d0
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
 
 Package: structured-proxy
 Architecture: arm64
@@ -440,6 +213,26 @@ Description: Universal gRPC to REST transcoding proxy
  The service ships disabled: set an upstream address and proto descriptors in
  /etc/structured-proxy/config.yaml, then enable it with systemctl.
 
+Package: tetherloom-server-dbgsym
+Architecture: arm64
+Version: 0.3.0
+Priority: optional
+Section: debug
+Source: tetherloom-server
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 8477
+Depends: tetherloom-server (= 0.3.0)
+Filename: pool/main/t/tetherloom-server-dbgsym/tetherloom-server-dbgsym_0.3.0_arm64.deb
+Size: 787648
+MD5sum: 293a6e198c63998f4102dda52aa815cd
+SHA1: 1152323bb7cd68f29bdb0beaf2d62b26a5a27c98
+SHA256: 0893cb2e50410c30f8c2df73054adcc3fdb6947427c8e47747a495cac0493946
+SHA512: 06a26baf3341df19663950a402da984a896b320bed3dcc087375d016d371b859e0c1c487b9a192d25438fa54788378e58511abc980df2669dcf4a5b4ba2c91b9
+Homepage: https://tetherloom.com
+Description: Function symbols for the management server
+ Matching function symbols for external symbolization of this server build.
+ Install this optional package when diagnosing a crash or collecting profiles.
+
 Package: tetherloom-server
 Architecture: arm64
 Version: 0.1.1
@@ -454,6 +247,29 @@ MD5sum: 905cf15b459420caf454ae269fbe0bec
 SHA1: b1f79a38ee360d86cb512b9a6278105af15700de
 SHA256: 929e7adf4687033a3f8bee898cd57ba03cdfbdd03df5dad526119bd9a7b16db6
 SHA512: a3bc1e6816892e0d61c74ee4e9bf1d0bb81163470eb2a90c2de1280660bcff06e17eba4091716f56ba45982de1a271e937f2fa1fdef3b0ff477bc69fa939a18b
+Homepage: https://tetherloom.com
+Description: Tetherloom management server
+ The Tetherloom management server: one self-hosted process with embedded
+ storage, a local control socket and the HTTPS endpoint for setup and
+ sign-in.
+ .
+ The service is installed disabled. Review /etc/tetherloom/server.toml, then
+ start it with systemctl enable --now tetherloom-server.
+
+Package: tetherloom-server
+Architecture: arm64
+Version: 0.3.0
+Priority: optional
+Section: net
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 29358
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), systemd
+Filename: pool/main/t/tetherloom-server/tetherloom-server_0.3.0_arm64.deb
+Size: 10352872
+MD5sum: fe5ce8cf93ae2ed57528301ec80f29d7
+SHA1: c98d14370745e3a4e85df1658568f317c807d3a8
+SHA256: 90b0c14f8ed8b23754edb5be560f8a44aff6389395c71ed2861a271172d91d34
+SHA512: fbb551e6699bfb753942f27c64a6d415ed7b7e81913d46695c3189be2f8557e9877c85d4903f2830a1dc95d7ad1c490dff3dbe2365cd10bc0a1602da9b7dbb04
 Homepage: https://tetherloom.com
 Description: Tetherloom management server
  The Tetherloom management server: one self-hosted process with embedded

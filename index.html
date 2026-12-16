@@ -783,17 +783,10 @@
             </p>
             <div class="platforms-row">
                 <div class="platform-card">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                    <div class="platform-info">
-                        <h4>Fedora</h4>
-                        <span>41, 42, 43, 44, 45</span>
-                    </div>
-                </div>
-                <div class="platform-card">
                     <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
                     <div class="platform-info">
                         <h4>Ubuntu</h4>
-                        <span>24.04, 22.04, 26.04</span>
+                        <span>24.04, 26.04</span>
                     </div>
                 </div>
                 <div class="platform-card">
@@ -801,6 +794,13 @@
                     <div class="platform-info">
                         <h4>Debian</h4>
                         <span>12</span>
+                    </div>
+                </div>
+                <div class="platform-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <div class="platform-info">
+                        <h4>Fedora</h4>
+                        <span>44, 45</span>
                     </div>
                 </div>
             </div>
@@ -987,146 +987,16 @@
                         <div class="install-card-header">
                             <div class="install-card-title">
                                 <div class="icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M20 6H16V4C16 2.9 15.1 2 14 2H10C8.9 2 8 2.9 8 4V6H4C2.9 6 2 6.9 2 8V20C2 21.1 2.9 22 4 22H20C21.1 22 22 21.1 22 20V8C22 6.9 21.1 6 20 6Z"/></svg>
-                                </div>
-                                <h4>CoordiNode</h4>
-                            </div>
-                            <div class="install-card-versions">
-                                <span class="version-badge">fc41</span>
-                                <span class="version-badge">fc42</span>
-                                <span class="version-badge">fc43</span>
-                            </div>
-                        </div>
-                        <div class="install-card-body">
-                            <p class="supported">Fedora 41, 42, 43 (x86_64)</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-lang">bash</span>
-                                    <button class="code-copy" onclick="copyCode(this)">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                                        Copy
-                                    </button>
-                                </div>
-                                <pre><code><span class="comment"># Add repository</span>
-sudo dnf config-manager --add-repo \
-  https://repo.sw.foundation/rpm/fc$(rpm -E %fedora)/sw.repo
-
-<span class="comment"># Install CoordiNode</span>
-sudo dnf install <span class="cmd">coordinode</span></code></pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="install-card main">
-                        <div class="install-card-header">
-                            <div class="install-card-title">
-                                <div class="icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-                                </div>
-                                <h4>strongSwan SW</h4>
-                            </div>
-                            <div class="install-card-versions">
-                                <span class="version-badge">fc41</span>
-                                <span class="version-badge">fc42</span>
-                                <span class="version-badge">fc43</span>
-                            </div>
-                        </div>
-                        <div class="install-card-body">
-                            <p class="supported">Fedora 41, 42, 43 (x86_64)</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-lang">bash</span>
-                                    <button class="code-copy" onclick="copyCode(this)">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                                        Copy
-                                    </button>
-                                </div>
-                                <pre><code><span class="comment"># Add repository</span>
-sudo dnf config-manager --add-repo \
-  https://repo.sw.foundation/rpm/fc$(rpm -E %fedora)/sw.repo
-
-<span class="comment"># Install strongSwan SW</span>
-sudo dnf install <span class="cmd">strongswan-sw</span></code></pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="install-card plugin">
-                        <div class="install-card-header">
-                            <div class="install-card-title">
-                                <div class="icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M20 6H16V4C16 2.9 15.1 2 14 2H10C8.9 2 8 2.9 8 4V6H4C2.9 6 2 6.9 2 8V20C2 21.1 2.9 22 4 22H20C21.1 22 22 21.1 22 20V8C22 6.9 21.1 6 20 6Z"/></svg>
-                                </div>
-                                <h4>PostgreSQL Plugin</h4>
-                            </div>
-                            <div class="install-card-versions">
-                                <span class="version-badge">fc41</span>
-                                <span class="version-badge">fc42</span>
-                                <span class="version-badge">fc43</span>
-                            </div>
-                        </div>
-                        <div class="install-card-body">
-                            <p class="supported">Requires strongswan-sw</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-lang">bash</span>
-                                    <button class="code-copy" onclick="copyCode(this)">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                                        Copy
-                                    </button>
-                                </div>
-                                <pre><code><span class="comment"># Install PostgreSQL Plugin</span>
-sudo dnf install <span class="cmd">strongswan-pgsql</span></code></pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="install-card plugin-green">
-                        <div class="install-card-header">
-                            <div class="install-card-title">
-                                <div class="icon">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg>
-                                </div>
-                                <h4>DHCP INFORM Plugin</h4>
-                            </div>
-                            <div class="install-card-versions">
-                                <span class="version-badge">fc41</span>
-                                <span class="version-badge">fc42</span>
-                                <span class="version-badge">fc43</span>
-                            </div>
-                        </div>
-                        <div class="install-card-body">
-                            <p class="supported">Requires strongswan-pgsql</p>
-                            <div class="code-block">
-                                <div class="code-header">
-                                    <span class="code-lang">bash</span>
-                                    <button class="code-copy" onclick="copyCode(this)">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                                        Copy
-                                    </button>
-                                </div>
-                                <pre><code><span class="comment"># Install DHCP INFORM Plugin</span>
-sudo dnf install <span class="cmd">strongswan-dhcp-inform</span></code></pre>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="install-card main">
-                        <div class="install-card-header">
-                            <div class="install-card-title">
-                                <div class="icon">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
                                 </div>
                                 <h4>structured-proxy</h4>
                             </div>
                             <div class="install-card-versions">
-                                <span class="version-badge">fc42</span>
-                                <span class="version-badge">fc43</span>
                                 <span class="version-badge">fc44</span>
                             </div>
                         </div>
                         <div class="install-card-body">
-                            <p class="supported">Fedora 42, 43, 44 (x86_64, aarch64)</p>
+                            <p class="supported">Fedora 44 (x86_64)</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-lang">bash</span>
@@ -1153,13 +1023,12 @@ sudo dnf install <span class="cmd">structured-proxy</span></code></pre>
                                 <h4>Tetherloom management server</h4>
                             </div>
                             <div class="install-card-versions">
-                                <span class="version-badge">fc43</span>
                                 <span class="version-badge">fc44</span>
                                 <span class="version-badge">fc45</span>
                             </div>
                         </div>
                         <div class="install-card-body">
-                            <p class="supported">Fedora 43, 44, 45 (x86_64, aarch64)</p>
+                            <p class="supported">Fedora 44, 45 (x86_64, aarch64)</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-lang">bash</span>
@@ -1191,12 +1060,11 @@ sudo dnf install <span class="cmd">tetherloom-server</span></code></pre>
                             </div>
                             <div class="install-card-versions">
                                 <span class="version-badge">noble</span>
-                                <span class="version-badge">jammy</span>
                                 <span class="version-badge">bookworm</span>
                             </div>
                         </div>
                         <div class="install-card-body">
-                            <p class="supported">Ubuntu 24.04 | Ubuntu 22.04 | Debian 12</p>
+                            <p class="supported">Ubuntu 24.04 | Debian 12</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-lang">bash</span>
@@ -1231,13 +1099,12 @@ sudo apt install <span class="cmd">coordinode</span></code></pre>
                                 <h4>strongSwan SW</h4>
                             </div>
                             <div class="install-card-versions">
-                                <span class="version-badge">jammy</span>
                                 <span class="version-badge">noble</span>
                                 <span class="version-badge">bookworm</span>
                             </div>
                         </div>
                         <div class="install-card-body">
-                            <p class="supported">Ubuntu 22.04 | Ubuntu 24.04 | Debian 12</p>
+                            <p class="supported">Ubuntu 24.04 | Debian 12</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-lang">bash</span>
@@ -1272,7 +1139,6 @@ sudo apt install <span class="cmd">strongswan-sw</span></code></pre>
                                 <h4>PostgreSQL Plugin</h4>
                             </div>
                             <div class="install-card-versions">
-                                <span class="version-badge">jammy</span>
                                 <span class="version-badge">noble</span>
                                 <span class="version-badge">bookworm</span>
                             </div>
@@ -1302,7 +1168,6 @@ sudo apt install <span class="cmd">strongswan-pgsql</span></code></pre>
                                 <h4>DHCP INFORM Plugin</h4>
                             </div>
                             <div class="install-card-versions">
-                                <span class="version-badge">jammy</span>
                                 <span class="version-badge">noble</span>
                                 <span class="version-badge">bookworm</span>
                             </div>
@@ -1333,12 +1198,11 @@ sudo apt install <span class="cmd">strongswan-dhcp-inform</span></code></pre>
                             </div>
                             <div class="install-card-versions">
                                 <span class="version-badge">noble</span>
-                                <span class="version-badge">jammy</span>
                                 <span class="version-badge">bookworm</span>
                             </div>
                         </div>
                         <div class="install-card-body">
-                            <p class="supported">Ubuntu 24.04 | Ubuntu 22.04 | Debian 12</p>
+                            <p class="supported">Ubuntu 24.04 | Debian 12</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-lang">bash</span>
@@ -1368,11 +1232,10 @@ sudo apt-get install <span class="cmd">structured-proxy</span></code></pre>
                             <div class="install-card-versions">
                                 <span class="version-badge">resolute</span>
                                 <span class="version-badge">noble</span>
-                                <span class="version-badge">jammy</span>
                             </div>
                         </div>
                         <div class="install-card-body">
-                            <p class="supported">Ubuntu 26.04 | Ubuntu 24.04 | Ubuntu 22.04</p>
+                            <p class="supported">Ubuntu 26.04 | Ubuntu 24.04</p>
                             <div class="code-block">
                                 <div class="code-header">
                                     <span class="code-lang">bash</span>
@@ -1565,7 +1428,7 @@ sudo apt-get install <span class="cmd">tetherloom-server</span></code></pre>
 
         // Package name → HTML element slug mapping, injected by build-docs.py.
         const PACKAGE_SLUGS = {"coordinode": "coordinode", "strongswan-sw": "sw", "strongswan-pgsql": "pgsql", "strongswan-dhcp-inform": "dhcp-inform", "structured-proxy": "structured-proxy", "tetherloom-server": "server"};
-        const DEB_SOURCES = ["deb/dists/noble/main/binary-amd64/Packages", "deb/dists/jammy/main/binary-amd64/Packages", "deb/dists/bookworm/main/binary-amd64/Packages", "deb/dists/resolute/main/binary-amd64/Packages"];
+        const DEB_SOURCES = ["deb/dists/noble/main/binary-amd64/Packages", "deb/dists/bookworm/main/binary-amd64/Packages", "deb/dists/resolute/main/binary-amd64/Packages"];
 
         // Fetch and display package info dynamically from Packages files
         async function loadPackageInfo() {
