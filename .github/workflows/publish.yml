@@ -96,15 +96,18 @@ jobs:
             echo "Error: failed to determine GPG key fingerprint for RPM signing" >&2
             exit 1
           fi
+          # Keep the trust database writable and shared by import and checksig.
+          rpmdb="$(mktemp -d "${RUNNER_TEMP:?}/publish-rpmdb.XXXXXX")"
           # %_gpg_path: tilde is expanded by RPM's macro engine, not the shell.
           printf '%s\n' \
             '%_signature gpg' \
             "%_gpg_name ${gpg_fpr}" \
             '%_gpg_path ~/.gnupg' \
             '%__gpg /usr/bin/gpg' \
+            "%_dbpath $rpmdb" \
             > ~/.rpmmacros
+          rpm --initdb
           # Import public key into RPM database so rpm --checksig trusts our signatures.
-          # /dev/stdin is safe here — workflow runs exclusively on ubuntu-latest (Linux).
           # Use a temp file instead of a pipe so gpg export failure is not masked.
           gpg_pubkey="$(mktemp)"
           if ! gpg --batch --armor --export "$gpg_fpr" > "$gpg_pubkey" || [ ! -s "$gpg_pubkey" ]; then
