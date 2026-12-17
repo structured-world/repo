@@ -100,29 +100,6 @@ Description: Unified database for AI-native applications
 
 Package: structured-proxy
 Architecture: amd64
-Version: 8.1.3
-Priority: optional
-Section: net
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 17034
-Depends: systemd, adduser
-Filename: pool/main/s/structured-proxy/structured-proxy_8.1.3_amd64.deb
-Size: 4515232
-MD5sum: e926120d8e5494533d39c3310e0b1f78
-SHA1: 33e263e0dff8ba6c5c8076fd000078f968c60bcf
-SHA256: 22e7ee6311b7aa770acfa2179b4356838bc952976537c5cbe5397a1f1f0d6018
-SHA512: 032c1845d2c515fe2454b186eabddfde7ce328df09ca27b178d016bd59df3a39c8b43a1b4f038ba1b3165e2ad433eabe7e2d527ecb0584803d7709048173b4b8
-Homepage: https://github.com/structured-world/structured-proxy
-Description: Universal gRPC to REST transcoding proxy
- structured-proxy is a config-driven gRPC to REST transcoding proxy. One
- binary serves any gRPC service from a proto descriptor set and a YAML config,
- with no code generation and no custom handlers.
- .
- The service ships disabled: set an upstream address and proto descriptors in
- /etc/structured-proxy/config.yaml, then enable it with systemctl.
-
-Package: structured-proxy
-Architecture: amd64
 Version: 8.1.4
 Priority: optional
 Section: net
@@ -204,6 +181,29 @@ MD5sum: 8c23f22030481f5a698d61ffa9107937
 SHA1: 1aad5f716517c530c6cb4a0f186e36d79c0d2e0e
 SHA256: 1660dabf22f7cc292474ebd060e5719b479424457d01c4f85d438d8f0279b1f1
 SHA512: 9bc83c4f086ab250f0a0fecb1f3ed968f3934fa3fe1379a75b3701d2dcbab297f5973c225d7aaf00b75e0c5f08b4e80a905c6887830c0ac48666e12ef350faaa
+Homepage: https://github.com/structured-world/structured-proxy
+Description: Universal gRPC to REST transcoding proxy
+ structured-proxy is a config-driven gRPC to REST transcoding proxy. One
+ binary serves any gRPC service from a proto descriptor set and a YAML config,
+ with no code generation and no custom handlers.
+ .
+ The service ships disabled: set an upstream address and proto descriptors in
+ /etc/structured-proxy/config.yaml, then enable it with systemctl.
+
+Package: structured-proxy
+Architecture: amd64
+Version: 9.2.0
+Priority: optional
+Section: net
+Maintainer: Dmitry Prudnikov <mail@polaz.com>
+Installed-Size: 16587
+Depends: systemd, adduser
+Filename: pool/main/s/structured-proxy/structured-proxy_9.2.0_amd64.deb
+Size: 4471096
+MD5sum: 23177adffc940349d2b05abf0e80a0ff
+SHA1: 569821b356b9c1a54ae3bad58e2819725e9d97e7
+SHA256: b6f85f570091b27bbd65ac17d06839661ca77a5c9c4888a70895dbcfa3d14edb
+SHA512: 57b05d41a48258a1f138095fef9ff952be2bb27b71f2cdc4ce4f19dba28511b82daa8915eca588a31e1b50067b4fe0ba8b14d0f0a0d7ddea0314b01a5609b1a6
 Homepage: https://github.com/structured-world/structured-proxy
 Description: Universal gRPC to REST transcoding proxy
  structured-proxy is a config-driven gRPC to REST transcoding proxy. One
