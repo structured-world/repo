@@ -646,6 +646,14 @@ jobs:
           done
           ls -la packages
 
+          # Releases predating the documentation export contain neither input.
+          # When supplied, both the static files and their offline archive must agree.
+          meta=packages/repo-meta-tetherloom
+          if jq -e 'has("documentation_bundle")' "$meta/manifest.json" >/dev/null ||
+             [[ -e "$meta/documentation" || -e "$meta/documentation.tar.xz" ]]; then
+            bash scripts/publish-tetherloom-manuals.sh "$meta" "$version" manuals/tetherloom
+          fi
+
       - name: Prepare package metadata
         if: steps.tetherloom-publication.outputs.published != 'true' || steps.runid.outputs.run_id != '' || steps.coordinode-runid.outputs.run_id != '' || steps.structured-proxy-runid.outputs.run_id != ''
         run: |
@@ -750,6 +758,9 @@ jobs:
           fi
           if [ -d docs ]; then
             git add docs
+          fi
+          if [ -d manuals/tetherloom ]; then
+            git add manuals/tetherloom
           fi
           if [ -f sitemap.xml ]; then
             git add sitemap.xml
