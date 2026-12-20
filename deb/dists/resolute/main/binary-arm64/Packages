@@ -213,6 +213,44 @@ Description: Universal gRPC to REST transcoding proxy
  The service ships disabled: set an upstream address and proto descriptors in
  /etc/structured-proxy/config.yaml, then enable it with systemctl.
 
+Package: tetherloom-dbgsym
+Architecture: arm64
+Version: 0.4.0
+Priority: optional
+Section: debug
+Source: tetherloom-server
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 3585
+Depends: tetherloom (= 0.4.0)
+Filename: pool/main/t/tetherloom-dbgsym/tetherloom-dbgsym_0.4.0_arm64.deb
+Size: 378232
+MD5sum: 5ab21addf07f3fd20931ee5a71b6888b
+SHA1: 9ba25b7cc2fc50aa9305711789cace08d165d2f3
+SHA256: 2de4ad53892925440da4621c8e4e4f91239f47c8c9e12021d4163225a4123355
+SHA512: 61bc305cbdce721d66346199b9c52d08e9d0d34377da26b9c596f56136e06d734763332411101e41b6dfd653b4896a0376760cbdfcfe26f0e81e834b8798975b
+Homepage: https://tetherloom.com
+Description: Function symbols for the Tetherloom peer and helper
+ Matching function symbols for the peer and network helper.
+
+Package: tetherloom-netd
+Architecture: arm64
+Version: 0.4.0
+Priority: optional
+Section: net
+Source: tetherloom-server
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 4422
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), systemd, systemd-resolved | systemd (<< 251), polkitd
+Filename: pool/main/t/tetherloom-netd/tetherloom-netd_0.4.0_arm64.deb
+Size: 1631912
+MD5sum: 4cf390565d5018bfc6df3b5a2f977bdb
+SHA1: c1b7fabb495324674aa419d00b3aa74842f4a18c
+SHA256: 8361b896bac2f41313ce8405a5cd4a9e6dc4c06d6339f18a54f487c587e92b4d
+SHA512: 25811f98178d1bbf05917bf7bb5e0aae2ccbb82df75dd96ce81df09f6854995f4c6dc16de4e8e5531ef9e8722945ed49c1829eff07159dc7edfdc54dd49876a3
+Homepage: https://tetherloom.com
+Description: Tetherloom network helper
+ Applies the peer's checked host network plans and owns the leak guard.
+
 Package: tetherloom-server-dbgsym
 Architecture: arm64
 Version: 0.3.0
@@ -228,6 +266,26 @@ MD5sum: 293a6e198c63998f4102dda52aa815cd
 SHA1: 1152323bb7cd68f29bdb0beaf2d62b26a5a27c98
 SHA256: 0893cb2e50410c30f8c2df73054adcc3fdb6947427c8e47747a495cac0493946
 SHA512: 06a26baf3341df19663950a402da984a896b320bed3dcc087375d016d371b859e0c1c487b9a192d25438fa54788378e58511abc980df2669dcf4a5b4ba2c91b9
+Homepage: https://tetherloom.com
+Description: Function symbols for the management server
+ Matching function symbols for external symbolization of this server build.
+ Install this optional package when diagnosing a crash or collecting profiles.
+
+Package: tetherloom-server-dbgsym
+Architecture: arm64
+Version: 0.4.0
+Priority: optional
+Section: debug
+Source: tetherloom-server
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 16177
+Depends: tetherloom-server (= 0.4.0)
+Filename: pool/main/t/tetherloom-server-dbgsym/tetherloom-server-dbgsym_0.4.0_arm64.deb
+Size: 1398624
+MD5sum: 0b8176d9fa9480f546baf7ed31e62fc2
+SHA1: 168db4f91e9fcbe87bca570f23e0377f5fba7129
+SHA256: 5f4d0c867cd804c7efb6d59e121021a348cf4c364554d74b21deaa1768728f0b
+SHA512: 3220b00d5ee3b08bd9320b57d06b78b26cc28ab99ae4913c641c800b2add5961f45987e0d3450ebccfe6af55e5d1b225a5c926f9e42ccece98f01fa948c8ee06
 Homepage: https://tetherloom.com
 Description: Function symbols for the management server
  Matching function symbols for external symbolization of this server build.
@@ -278,4 +336,46 @@ Description: Tetherloom management server
  .
  The service is installed disabled. Review /etc/tetherloom/server.toml, then
  start it with systemctl enable --now tetherloom-server.
+
+Package: tetherloom-server
+Architecture: arm64
+Version: 0.4.0
+Priority: optional
+Section: net
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 52979
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), systemd
+Filename: pool/main/t/tetherloom-server/tetherloom-server_0.4.0_arm64.deb
+Size: 18132926
+MD5sum: c852f687de59a02c5581446dccdc8a10
+SHA1: 7f570c66af8cb6ef482688615fd319feb91db295
+SHA256: 748c7f0160e4d2123b480ce71eb7af9bbeaf92e9e0dfee9509a4e42dec95d8d2
+SHA512: 22bf63c94f8fb68bbccfc55e939f89f1ecdcac7c00f848d15db0eed15a1d80add3032c1fd56925ab86999b7d9ab7e0f6a8b8cf68331c0f28782f5f4c43ce1ccc
+Homepage: https://tetherloom.com
+Description: Tetherloom management server
+ The Tetherloom management server: one self-hosted process with embedded
+ storage, a local control socket and the HTTPS endpoint for setup and
+ sign-in.
+ .
+ The service is installed disabled. Review /etc/tetherloom/server.toml, then
+ start it with systemctl enable --now tetherloom-server.
+
+Package: tetherloom
+Architecture: arm64
+Version: 0.4.0
+Priority: optional
+Section: net
+Source: tetherloom-server
+Maintainer: Tetherloom Release <oss@sw.foundation>
+Installed-Size: 8300
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), tetherloom-netd (= 0.4.0), systemd
+Filename: pool/main/t/tetherloom/tetherloom_0.4.0_arm64.deb
+Size: 3232808
+MD5sum: 7d59854a65948fd41798703c62bfa6d8
+SHA1: 540ac800d5eb9e27632c0c65b63e01ba5c310526
+SHA256: 02fb60f8591b0bc11a34794138f76a11ee203b57ece94a808bc5fe5f7b40ea3c
+SHA512: 6683db0bf35968486cee50cb90eeee14d8917a27529fa4ab54411366175c6857924effa67032a0c3d8f69d615c5b996630261bfc6e5e81baed115ee3e858f7de
+Homepage: https://tetherloom.com
+Description: Tetherloom Linux peer runtime
+ Unprivileged enrolled endpoint runtime with local management and network access.
 

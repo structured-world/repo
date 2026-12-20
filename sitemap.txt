@@ -1,4 +1,6 @@
 https://repo.sw.foundation/
 https://repo.sw.foundation/docs/
 https://repo.sw.foundation/docs/pgsql-plugin/
+https://repo.sw.foundation/manuals/tetherloom/
+https://repo.sw.foundation/manuals/tetherloom/v0.4.0/
 https://repo.sw.foundation/plugins/
