@@ -1,17 +1,17 @@
 Package: coordinode
 Architecture: amd64
-Version: 0.7.0
+Version: 0.17.0
 Priority: optional
 Section: database
 Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 35414
-Depends: systemd, adduser
-Filename: pool/main/c/coordinode/coordinode_0.7.0_amd64.deb
-Size: 10141912
-MD5sum: 529f52daeb1c79dc267764aabc04935c
-SHA1: 4dd218555be17f1915ae08bb69eabdcd1030409b
-SHA256: af9c1b7155cb29c995ca9276f415f34d6e52385037b3cd2560a643d47cdaa19f
-SHA512: 10e28b2740d92a200e18371510a276176b48bd729fb2925216dc13e131871c965e095274254a7b68f7aad1c06382bab7bc4c76f57a4a83a8fa42745835cd1a45
+Installed-Size: 53209
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), systemd, adduser
+Filename: pool/main/c/coordinode/coordinode_0.17.0_bookworm_amd64.deb
+Size: 15014288
+MD5sum: 7a485d93c11d90e3113c71a497f92096
+SHA1: e8a9d5d9d196b3b97f31fcfda06286f7332c65b1
+SHA256: 9648be5dc6f6661354fab11ba6d4687778a1ca8fc6eed0ef0228ac39fa45fac0
+SHA512: 691633f6bbe128a2b0470c4f9b78ad41db4a580abd3cf0d60d517338d5c87ad7596554ca6bd5a78b7f90bbf9fe6aabb0f1621985972ed7d1e5bc1727e46fa3cc
 Homepage: https://github.com/structured-world/coordinode
 Description: Unified database for AI-native applications
  CoordiNode is a unified database combining graph, vector, full-text,
