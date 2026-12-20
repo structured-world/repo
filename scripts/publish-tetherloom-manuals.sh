@@ -17,6 +17,8 @@ jq -e --arg version "$version" '
     .schema_sha256 == .files["openapi.json"]
 ' "$manifest" >/dev/null
 
+# The release exporter archives the documentation directory with GNU tar's
+# final operand '.', producing the root entry and './' member paths.
 expected=$(printf './\n'; printf './%s\n' "${files[@]}")
 actual=$(tar -tJf "$archive")
 [[ $(sort <<< "$actual") == $(sort <<< "$expected") ]]

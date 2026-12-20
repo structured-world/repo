@@ -46,17 +46,7 @@ impl Fixture {
             ),
         )
         .unwrap();
-        assert!(
-            Command::new("tar")
-                .args(["-cJf"])
-                .arg(meta.join("documentation.tar.xz"))
-                .args(["-C"])
-                .arg(&docs)
-                .arg(".")
-                .status()
-                .unwrap()
-                .success()
-        );
+        archive(&meta);
         meta
     }
 
@@ -65,7 +55,7 @@ impl Fixture {
             .arg("scripts/publish-tetherloom-manuals.sh")
             .arg(meta)
             .arg(version)
-            .arg(self.0.join("manuals"))
+            .arg(self.0.join("manuals/tetherloom"))
             .status()
             .unwrap()
             .success()
@@ -89,6 +79,20 @@ fn digest(path: &Path) -> String {
         .to_owned()
 }
 
+fn archive(meta: &Path) {
+    assert!(
+        Command::new("tar")
+            .args(["-cJf"])
+            .arg(meta.join("documentation.tar.xz"))
+            .args(["-C"])
+            .arg(meta.join("documentation"))
+            .arg(".")
+            .status()
+            .unwrap()
+            .success()
+    );
+}
+
 #[test]
 fn publishing_preserves_previous_versions_and_exact_bytes() {
     let fixture = Fixture::new();
@@ -97,7 +101,7 @@ fn publishing_preserves_previous_versions_and_exact_bytes() {
     assert!(fixture.publish(&first, "1.2.3"));
     let second = fixture.bundle("1.2.4");
     assert!(fixture.publish(&second, "1.2.4"));
-    let root = fixture.0.join("manuals");
+    let root = fixture.0.join("manuals/tetherloom");
     for (version, meta) in [("1.2.3", first), ("1.2.4", second)] {
         for name in FILES
             .into_iter()
@@ -128,7 +132,7 @@ fn invalid_version_or_content_cannot_be_published() {
     assert!(!fixture.publish(&meta, "1.2.4"));
     fs::write(meta.join("documentation/docs.js"), "wrong").unwrap();
     assert!(!fixture.publish(&meta, "1.2.3"));
-    assert!(!fixture.0.join("manuals/v1.2.3").exists());
+    assert!(!fixture.0.join("manuals/tetherloom/v1.2.3").exists());
 }
 
 #[test]
@@ -136,8 +140,93 @@ fn existing_version_cannot_be_replaced() {
     let fixture = Fixture::new();
     let meta = fixture.bundle("1.2.3");
     assert!(fixture.publish(&meta, "1.2.3"));
-    let published = fixture.0.join("manuals/v1.2.3/docs.js");
+    let published = fixture.0.join("manuals/tetherloom/v1.2.3/docs.js");
     fs::write(&published, "previous bytes").unwrap();
     assert!(!fixture.publish(&meta, "1.2.3"));
     assert_eq!(fs::read_to_string(published).unwrap(), "previous bytes");
+}
+
+#[test]
+fn missing_archive_cannot_be_published() {
+    let fixture = Fixture::new();
+    let meta = fixture.bundle("1.2.3");
+    fs::remove_file(meta.join("documentation.tar.xz")).unwrap();
+    assert!(!fixture.publish(&meta, "1.2.3"));
+    assert!(!fixture.0.join("manuals/tetherloom/v1.2.3").exists());
+}
+
+#[test]
+fn archive_with_different_member_bytes_cannot_be_published() {
+    let fixture = Fixture::new();
+    let meta = fixture.bundle("1.2.3");
+    let file = meta.join("documentation/docs.js");
+    let original = fs::read(&file).unwrap();
+    fs::write(&file, "different archive bytes").unwrap();
+    archive(&meta);
+    fs::write(&file, original).unwrap();
+    assert!(!fixture.publish(&meta, "1.2.3"));
+    assert!(!fixture.0.join("manuals/tetherloom/v1.2.3").exists());
+}
+
+#[test]
+fn archive_with_unexpected_member_cannot_be_published() {
+    let fixture = Fixture::new();
+    let meta = fixture.bundle("1.2.3");
+    let file = meta.join("documentation/unexpected.txt");
+    fs::write(&file, "extra archive member").unwrap();
+    archive(&meta);
+    fs::remove_file(&file).unwrap();
+    assert!(!fixture.publish(&meta, "1.2.3"));
+    assert!(!fixture.0.join("manuals/tetherloom/v1.2.3").exists());
+}
+
+#[test]
+fn published_versions_remain_discoverable_when_the_site_is_rebuilt() {
+    let fixture = Fixture::new();
+    for version in ["1.2.3", "1.2.4"] {
+        let meta = fixture.bundle(version);
+        assert!(fixture.publish(&meta, version));
+    }
+    for dir in ["scripts", "docs", "manifests", ".agents"] {
+        fs::create_dir(fixture.0.join(dir)).unwrap();
+    }
+    for file in [
+        "scripts/build-docs.py",
+        "scripts/plugin_catalog.py",
+        "scripts/releases.env",
+        "docs/_template.html",
+    ] {
+        fs::copy(file, fixture.0.join(file)).unwrap();
+    }
+    for dir in ["templates", "manifests/plugins", ".agents/plugins"] {
+        assert!(
+            Command::new("cp")
+                .args(["-R", dir])
+                .arg(fixture.0.join(dir))
+                .status()
+                .unwrap()
+                .success()
+        );
+    }
+    assert!(
+        Command::new("python3")
+            .arg("-B")
+            .arg(fixture.0.join("scripts/build-docs.py"))
+            .status()
+            .unwrap()
+            .success()
+    );
+    for file in ["docs/index.html", "sitemap.xml", "sitemap.txt"] {
+        let generated = fs::read_to_string(fixture.0.join(file)).unwrap();
+        assert!(
+            generated.contains("/manuals/tetherloom/"),
+            "{file} omitted the manuals index"
+        );
+        for version in ["1.2.3", "1.2.4"] {
+            assert!(
+                generated.contains(&format!("/manuals/tetherloom/v{version}/")),
+                "{file} omitted {version}"
+            );
+        }
+    }
 }
