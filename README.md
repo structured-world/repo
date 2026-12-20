@@ -8,6 +8,8 @@ Package repository for software maintained by Dmitry Prudnikov and contributors.
 
 Source projects provide a `manifest.json` describing their packages, platforms, and documentation. CI uploads these as a `repo-meta-<project>` artifact; the publish workflow copies them into `packages/meta/<project>/` where `build-docs.py` discovers and renders them.
 
+Tetherloom release documentation is published in [versioned manuals](https://repo.sw.foundation/manuals/tetherloom/), with a matching offline archive for each version.
+
 ```
 source-repo/                           repo (during publish)
   packaging/                           packages/meta/<project>/

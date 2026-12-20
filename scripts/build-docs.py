@@ -836,6 +836,27 @@ def generate_docs(manifests):
     return pages
 
 
+def published_manuals():
+    """Include immutable release manuals in navigation and sitemap regeneration."""
+    root = ROOT / "manuals" / "tetherloom"
+    if not (root / "index.html").is_file():
+        return []
+    directories = [root, *sorted(root.iterdir(), reverse=True)]
+    pages = []
+    for directory in directories:
+        if directory != root and not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", directory.name):
+            continue
+        index = directory / "index.html"
+        if not index.is_file():
+            continue
+        url = f"/{directory.relative_to(ROOT).as_posix()}/"
+        title = "Tetherloom release documentation" if directory == root else f"Tetherloom {directory.name}"
+        lastmod_dt = datetime.fromtimestamp(index.stat().st_mtime, tz=timezone.utc)
+        pages.append({"title": title, "url": url, "canonical": f"{SITE_BASE_URL}{url}",
+                      "lastmod": lastmod_dt.strftime("%Y-%m-%d"), "lastmod_dt": lastmod_dt})
+    return pages
+
+
 def generate_docs_index(pages, doc_template_path):
     """Generate docs/index.html listing all documentation pages.
 
@@ -914,7 +935,7 @@ def main():
     if not manifests:
         print("Warning: no manifests found; generating minimal site", file=sys.stderr)
 
-    pages = generate_docs(manifests)
+    pages = generate_docs(manifests) + published_manuals()
     generate_index(manifests, pages)
     generate_docs_index(pages, DOCS_DIR / "_template.html")
     generate_sitemap(pages)
