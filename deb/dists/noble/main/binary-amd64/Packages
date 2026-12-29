@@ -1,25 +1,5 @@
 Package: coordinode
 Architecture: amd64
-Version: 0.17.0
-Priority: optional
-Section: database
-Maintainer: Dmitry Prudnikov <mail@polaz.com>
-Installed-Size: 53209
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), systemd, adduser
-Filename: pool/main/c/coordinode/coordinode_0.17.0_noble_amd64.deb
-Size: 15935634
-MD5sum: 657800870a80ae787fd462f167773762
-SHA1: 49e1203b9b9f1aefad5516c7c370e98a68fc729e
-SHA256: bb010187da5c4028ade2e61064eee7c3a048181af35ec9945c2f075a49320c94
-SHA512: f0fb787987297adcc70ba8efe47d1a9fa6bac783785e2522c0c5e20517af8570183ae4f3c725bdaf615ffa046c1f011da43c8cd37207db5865921de2e2c64b4d
-Homepage: https://github.com/structured-world/coordinode
-Description: Unified database for AI-native applications
- CoordiNode is a unified database combining graph, vector, full-text,
- document and time-series modalities in one engine. Queries use OpenCypher;
- writes commit atomically across modalities.
-
-Package: coordinode
-Architecture: amd64
 Version: 0.18.0
 Priority: optional
 Section: database
@@ -92,6 +72,26 @@ MD5sum: c10ab10b1c60d3f9d13b0c712648c81c
 SHA1: 76e6e3b06022ad3ce7b84bf0a072603632400811
 SHA256: cd576435ec7358a6e277edbfeb0de346f8e1ea584870dc2a1a690e9b0d49858e
 SHA512: e3080e748a0b77054ce280a6e3716f36cfc0fd7bf60b69ddebae8a40a9dc32dc33d14c716b33c78eaa6eebe1df26a4705e4f6ddf882d1979aff6af46401e1e74
+Homepage: https://github.com/structured-world/coordinode
+Description: Unified database for AI-native applications
+ CoordiNode is a unified database combining graph, vector, full-text,
+ document and time-series modalities in one engine. Queries use OpenCypher;
+ writes commit atomically across modalities.
+
+Package: coordinode
+Architecture: amd64
+Version: 0.21.1
+Priority: optional
+Section: database
+Maintainer: Dmitry Prudnikov <mail@polaz.com>
+Installed-Size: 55879
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 4.2), systemd, adduser
+Filename: pool/main/c/coordinode/coordinode_0.21.1_noble_amd64.deb
+Size: 16884368
+MD5sum: 5ca37832be4026cc7ed3d2f56cc18f4f
+SHA1: 4aa2329f1a742f39ea695f2cf274b8f19edd9107
+SHA256: bf590e6f466e25fc9b808c3829175d42dbab6d8ab8225905c590a1862e87a10e
+SHA512: 297097454ea55316894780b06804ddc09073796459a6a6990503f6ff1db7fc4ef8413e586e3c37d7b7a2751fc58420c650e5ed0dae27aa93614c8e53fa426505
 Homepage: https://github.com/structured-world/coordinode
 Description: Unified database for AI-native applications
  CoordiNode is a unified database combining graph, vector, full-text,
