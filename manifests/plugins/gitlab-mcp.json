@@ -3,16 +3,16 @@
     "source": "git-subdir",
     "url": "https://github.com/structured-world/gitlab-mcp.git",
     "path": "./plugins/gitlab-mcp",
-    "sha": "b23591963755cc1a438ba987789c87f2f084e013"
+    "sha": "f47909e5257b5c2cac71d7ae4cb24013ff57a69a"
   },
-  "release": "https://github.com/structured-world/gitlab-mcp/releases/tag/gitlab-mcp-v14.0.0",
-  "download": "https://github.com/structured-world/gitlab-mcp/releases/download/gitlab-mcp-v14.0.0/gitlab-mcp-codex.zip",
-  "checksum": "https://github.com/structured-world/gitlab-mcp/releases/download/gitlab-mcp-v14.0.0/gitlab-mcp-codex.zip.sha256",
-  "sha256": "26168d6d2deb6d9086ad698ab85d8c3f246a4aa705e989119da7860cbdc01971",
+  "release": "https://github.com/structured-world/gitlab-mcp/releases/tag/gitlab-mcp-v15.0.0",
+  "download": "https://github.com/structured-world/gitlab-mcp/releases/download/gitlab-mcp-v15.0.0/gitlab-mcp-codex.zip",
+  "checksum": "https://github.com/structured-world/gitlab-mcp/releases/download/gitlab-mcp-v15.0.0/gitlab-mcp-codex.zip.sha256",
+  "sha256": "5e9def0b5a5995252851f3d202d6d840990db1bba5e1930df32fd289fb8d292a",
   "manifest": {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "gitlab-mcp",
-    "version": "14.0.0",
+    "version": "15.0.0",
     "description": "Advanced GitLab MCP server",
     "author": {
       "name": "Dmitry Prudnikov",
